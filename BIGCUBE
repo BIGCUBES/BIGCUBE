@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIG CUBEs /vn | Kỉ Lục Rubik 2x2 Thế Giới & Giải Trí Speedcubing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono cho đồng hồ điện tử -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cube: {
+                            orange: '#FF6B00',
+                            blue: '#0088FF',
+                            yellow: '#FFD500',
+                            green: '#00C853',
+                            red: '#FF1744',
+                            dark: '#090B10',
+                            card: '#111622'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-8px) rotate(3deg)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #07090E;
+            color: #F8FAFC;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 136, 255, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 25%, rgba(255, 107, 0, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(255, 213, 0, 0.07) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: rgba(17, 22, 34, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 107, 0, 0.4);
+            box-shadow: 0 12px 30px -10px rgba(0, 136, 255, 0.25);
+        }
+
+        .progress-striped {
+            background-image: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.18) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.18) 50%,
+                rgba(255, 255, 255, 0.18) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 1.5rem 1.5rem;
+            animation: moveStripes 1.2s linear infinite;
+        }
+
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 1.5rem 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6B00;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cube-orange selection:text-white">
+
+    <!-- Toast / Notification Banner (Thay thế cho alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- Top Trust Banner: Cam kết 100% giải trí, không lừa đảo -->
+    <div class="bg-gradient-to-r from-emerald-950/90 via-slate-900/95 to-blue-950/90 border-b border-emerald-500/20 py-2 px-4 text-center text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-400/30">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                XÁC MINH AN TOÀN
+            </span>
+            <span class="text-slate-200 font-medium">
+                Trang web giải trí chính thức — <strong class="text-emerald-400">Không lừa đảo</strong> (100% Entertainment &amp; Verified Community)
+            </span>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+            <!-- Brand Logo: BIG CUBEs /vn -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <!-- Geometric 3D-inspired Rubik Logo SVG (Orange, Blue, Yellow) -->
+                <div class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-slate-900 border border-white/15 shadow-lg group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Top Face (Yellow) -->
+                        <polygon points="32,6 54,18 32,30 10,18" fill="#FFD500" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+                        <line x1="21" y1="12" x2="43" y2="24" stroke="#0F172A" stroke-width="2"/>
+                        <line x1="43" y1="12" x2="21" y2="24" stroke="#0F172A" stroke-width="2"/>
+                        <!-- Left Face (Orange) -->
+                        <polygon points="10,18 32,30 32,56 10,44" fill="#FF6B00" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+                        <line x1="21" y1="24" x2="21" y2="50" stroke="#0F172A" stroke-width="2"/>
+                        <line x1="10" y1="31" x2="32" y2="43" stroke="#0F172A" stroke-width="2"/>
+                        <!-- Right Face (Blue) -->
+                        <polygon points="32,30 54,18 54,44 32,56" fill="#0088FF" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+                        <line x1="43" y1="24" x2="43" y2="50" stroke="#0F172A" stroke-width="2"/>
+                        <line x1="32" y1="43" x2="54" y2="31" stroke="#0F172A" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
+                            BIG CUBEs
+                        </span>
+                        <span class="px-1.5 py-0.5 text-xs sm:text-sm font-extrabold rounded-md bg-gradient-to-r from-cube-orange to-cube-yellow text-slate-950">
+                            /vn
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Speedcubing &amp; Giải Trí Cộng Đồng</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-1 lg:gap-2 bg-slate-900/70 p-1.5 rounded-2xl border border-white/10">
+                <a href="#home" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white bg-white/10 transition">Trang chủ</a>
+                <a href="#real-rubik-studio" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-amber-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                    Giải Rubik Thật &amp; Quay Video
+                </a>
+                <a href="#world-record" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-cube-orange"></span>
+                    Kỉ lục 2x2 Thế giới
+                </a>
+                <a href="#upload-video-zone" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    Chỗ tải file quay
+                </a>
+                <a href="#download-100h" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-cube-blue"></span>
+                    Kho 100 giờ
+                </a>
+            </nav>
+
+            <!-- Action Badge / Mobile Menu Button -->
+            <div class="flex items-center gap-2">
+                <a href="#real-rubik-studio" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-cube-orange to-amber-500 text-slate-950 hover:brightness-110 transition shadow-lg shadow-orange-500/20">
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                    Quay &amp; Giải Rubik Thật
+                </a>
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 hover:bg-slate-700">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-slate-950/95 px-4 py-3 space-y-1.5">
+            <a href="#home" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-white">Trang chủ</a>
+            <a href="#real-rubik-studio" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-amber-300 hover:bg-white/5">Giải Rubik Thật &amp; Quay Video</a>
+            <a href="#world-record" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Kỉ lục 2x2 Thế giới</a>
+            <a href="#upload-video-zone" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-emerald-300 hover:bg-white/5">Chỗ tải file quay</a>
+            <a href="#download-100h" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Kho lưu trữ (Đang tải 100h)</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="home" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+        <!-- NEW FEATURED SECTION: TẢI & QUAY GIẢI RUBIK THẬT (LIVE CAMERA + CHƠI RUBIK THẬT 2x2/3x3 + TẢI VIDEO THẬT) -->
+        <section id="real-rubik-studio" class="space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-cube-orange/35 shadow-[0_0_60px_-15px_rgba(255,107,0,0.28)] relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red-500 via-cube-orange to-cube-yellow"></div>
+
+                <!-- Header & Mode Switcher -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                    <div class="space-y-1.5">
+                        <div class="inline-flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
+                                Studio Giải Rubik Thật 100%
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold">
+                                Xuất trực tiếp Video thật (.webm) • Không xuất JSON
+                            </span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white">
+                            Tải &amp; Quay <span class="bg-gradient-to-r from-cube-orange via-cube-yellow to-emerald-400 bg-clip-text text-transparent">Giải Rubik Thật</span>
+                        </h2>
+                        <p class="text-sm text-slate-300 max-w-3xl">
+                            Quay trực tiếp tay bạn giải khối Rubik thật bằng Camera kèm đồng hồ chuẩn phong cách kỷ lục <strong class="text-white">BIG CUBE (Đỗ Quyền Vinh - 22.53s)</strong>, hoặc tự tay xáo trộn &amp; giải khối Rubik 2x2 / 3x3 ngay trên màn hình rồi tải video về máy!
+                        </p>
+                    </div>
+
+                    <!-- Tab Buttons -->
+                    <div class="flex flex-wrap gap-2 bg-slate-950/90 p-1.5 rounded-2xl border border-white/10 self-start lg:self-auto">
+                        <button id="tab-btn-camera" onclick="switchRealStudioTab('camera')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cube-orange to-amber-500 text-slate-950 shadow-lg transition flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="video" class="w-4 h-4"></i>
+                            1. Camera Live + Bấm Giờ Kỷ Lục
+                        </button>
+                        <button id="tab-btn-cube" onclick="switchRealStudioTab('cube')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="box" class="w-4 h-4 text-cube-blue"></i>
+                            2. Chơi &amp; Giải Rubik 2x2 / 3x3 Thật
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 1: LIVE CAMERA + BẤM GIỜ KỶ LỤC (BỐ CỤC GIỐNG VIDEO ĐỖ QUYỀN VINH) -->
+                <div id="studio-panel-camera" class="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left 8 Cols: Live Camera + Timer Composite Canvas -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="relative rounded-2xl overflow-hidden bg-black border-2 border-slate-700/90 shadow-2xl aspect-video">
+                            <!-- Hidden Video Source from getUserMedia -->
+                            <video id="real-webcam-video" autoplay playsinline muted class="hidden"></video>
+                            <!-- Composite Canvas (Ghép Camera góc trái + Đồng hồ nền đen góc phải + Bảng tên thí sinh) -->
+                            <canvas id="real-camera-canvas" width="1280" height="720" class="w-full h-full object-contain bg-[#05070C] block"></canvas>
+
+                            <!-- Recording Live Badge -->
+                            <div id="cam-rec-indicator" class="hidden absolute top-4 left-4 px-3 py-1.5 rounded-full bg-red-600/90 text-white text-xs font-black tracking-wider flex items-center gap-2 shadow-lg">
+                                <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+                                ĐANG GHI HÌNH VIDEO THẬT
+                            </div>
+                        </div>
+
+                        <!-- Control Bar -->
+                        <div class="flex flex-wrap items-center gap-3 bg-slate-950/80 p-4 rounded-2xl border border-white/10">
+                            <button id="btn-enable-cam" onclick="toggleRealWebcam()" class="px-4 py-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-white border border-white/15 flex items-center gap-2 transition cursor-pointer">
+                                <i data-lucide="camera" class="w-4 h-4 text-emerald-400"></i>
+                                <span id="btn-enable-cam-text">Bật Camera Thật</span>
+                            </button>
+
+                            <button id="btn-cam-solve-toggle" onclick="toggleCameraSolveTimer()" class="flex-1 min-w-[210px] px-5 py-3 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                <span id="btn-cam-solve-text">Bắt đầu quay &amp; Bấm giờ (Space)</span>
+                            </button>
+
+                            <button id="btn-download-real-cam-video" onclick="downloadLastRecordedRealVideo('camera')" disabled class="px-4 py-3 rounded-xl font-bold text-xs sm:text-sm bg-cube-blue hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-lg flex items-center gap-2 transition cursor-pointer">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Tải video giải Rubik thật (.webm)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right 4 Cols: Contestant Info & Preview of Recorded Real Video -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="p-5 rounded-2xl bg-slate-950/80 border border-white/10 space-y-4">
+                            <div class="text-sm font-extrabold text-white flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-4 h-4 text-cube-orange"></i>
+                                Thẻ Thí Sinh Trên Khung Hình Video
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Tên thí sinh hiển thị ở góc dưới</label>
+                                    <input type="text" id="cam-contestant-name" value="Đỗ Quyền Vinh (Bạn)" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm font-bold text-white focus:outline-none focus:border-cube-orange">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Danh hiệu / Hạng mục</label>
+                                    <input type="text" id="cam-contestant-badge" value="Thử thách Kỉ lục 2x2 • BIG CUBEs /vn" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-slate-200 focus:outline-none focus:border-cube-orange">
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-blue-950/40 border border-blue-400/25 text-xs text-blue-200 leading-relaxed">
+                                <strong>Mẹo quay chuẩn kỷ lục:</strong> Bật Camera thật, đặt khối Rubik 2x2/3x3 trước ống kính, nhấn <strong>Bắt đầu quay &amp; Bấm giờ</strong>, giải xong nhấn <strong>Dừng giải</strong> để hệ thống tự động đóng gói video thật!
+                            </div>
+                        </div>
+
+                        <!-- Recorded Real Video Ready Box -->
+                        <div id="real-cam-recorded-box" class="hidden p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/35 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-emerald-300 uppercase flex items-center gap-1.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                    Video giải thật đã sẵn sàng!
+                                </span>
+                                <span id="real-cam-final-time" class="font-mono text-sm font-black text-cube-yellow">00.00s</span>
+                            </div>
+                            <video id="real-cam-playback" controls class="w-full rounded-xl bg-black border border-white/10 max-h-44"></video>
+                            <button onclick="downloadLastRecordedRealVideo('camera')" class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                Tải Video Giải Rubik Thật Về Máy (.webm)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: CHƠI & GIẢI RUBIK 2x2 / 3x3 THẬT TRỰC TIẾP TRÊN WEB -->
+                <div id="studio-panel-cube" class="hidden pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left 7 Cols: Interactive Unfolded + 3D Isometric Cube Board -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="p-5 sm:p-6 rounded-2xl bg-slate-950/90 border border-white/10 space-y-5">
+                            <!-- Top Status Bar -->
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2">
+                                    <button id="btn-mode-2x2" onclick="initInteractiveCube(2)" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-cube-orange text-slate-950 cursor-pointer">Rubik 2x2x2</button>
+                                    <button id="btn-mode-3x3" onclick="initInteractiveCube(3)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white cursor-pointer">Rubik 3x3x3</button>
+                                    <button onclick="scrambleInteractiveCube()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cube-blue hover:bg-blue-500 text-white flex items-center gap-1.5 cursor-pointer">
+                                        <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                                        Xáo trộn (Scramble)
+                                    </button>
+                                    <button onclick="resetInteractiveCube()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+                                        Xếp lại chuẩn
+                                    </button>
+                                </div>
+
+                                <!-- Live Solve Timer -->
+                                <div class="px-4 py-2 rounded-xl bg-black border border-slate-700 text-right">
+                                    <div id="icube-timer" class="font-mono text-2xl sm:text-3xl font-black text-cube-yellow tabular-nums">00.00s</div>
+                                    <div id="icube-status" class="text-[10px] font-mono uppercase text-slate-400">Nhấn Xáo trộn để bắt đầu</div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Cube Net (6 Faces: U, L, F, R, B, D) -->
+                            <div class="flex flex-col items-center justify-center py-2 overflow-x-auto">
+                                <div id="interactive-cube-net" class="inline-grid grid-cols-4 gap-2 sm:gap-3 select-none">
+                                    <!-- Rendered dynamically via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Move History & Scramble Sequence -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs">
+                                <div class="text-slate-400">Số bước xoay: <strong id="icube-moves-count" class="text-white font-mono">0</strong></div>
+                                <div class="text-slate-400 font-mono truncate max-w-md" id="icube-last-scramble">Sẵn sàng giải</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Cols: Face Rotation Controls & Export Solve Replay Video -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="p-5 rounded-2xl bg-slate-950/80 border border-white/10 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-extrabold text-white">Bảng Điều Khiển Xoay Các Mặt</span>
+                                <span class="text-[11px] text-slate-400 font-mono">Phím tắt: U D L R F B</span>
+                            </div>
+
+                            <!-- Clockwise & Counter-Clockwise Move Buttons -->
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="applyCubeMove('U')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-white cursor-pointer">U (Trên ↻)</button>
+                                <button onclick="applyCubeMove('R')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-cube-orange cursor-pointer">R (Phải ↻)</button>
+                                <button onclick="applyCubeMove('F')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-emerald-400 cursor-pointer">F (Trước ↻)</button>
+
+                                <button onclick="applyCubeMove('U\'')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-slate-300 cursor-pointer">U' (Trên ↺)</button>
+                                <button onclick="applyCubeMove('R\'')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-amber-300 cursor-pointer">R' (Phải ↺)</button>
+                                <button onclick="applyCubeMove('F\'')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-teal-300 cursor-pointer">F' (Trước ↺)</button>
+
+                                <button onclick="applyCubeMove('D')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-cube-yellow cursor-pointer">D (Dưới ↻)</button>
+                                <button onclick="applyCubeMove('L')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-red-400 cursor-pointer">L (Trái ↻)</button>
+                                <button onclick="applyCubeMove('B')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-cube-blue cursor-pointer">B (Sau ↻)</button>
+
+                                <button onclick="applyCubeMove('D\'')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-yellow-200 cursor-pointer">D' (Dưới ↺)</button>
+                                <button onclick="applyCubeMove('L\'')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-rose-300 cursor-pointer">L' (Trái ↺)</button>
+                                <button onclick="applyCubeMove('B\'')" class="py-2.5 rounded-xl bg-slate-900 hover:bg-white/10 border border-white/10 font-mono font-bold text-sm text-sky-300 cursor-pointer">B' (Sau ↺)</button>
+                            </div>
+
+                            <!-- Export Interactive Solve Video Button -->
+                            <div class="pt-2 space-y-2">
+                                <button id="btn-export-interactive-video" onclick="exportInteractiveSolveVideo()" class="w-full py-3.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-cube-blue to-indigo-600 hover:brightness-110 text-white shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+                                    <i data-lucide="film" class="w-4 h-4 text-cube-yellow"></i>
+                                    <span>Quay lại màn giải Rubik này &amp; Tải về video (.webm)</span>
+                                </button>
+                                <p class="text-[11px] text-slate-400 text-center">
+                                    Hệ thống ghi lại toàn bộ các bước bạn vừa xoay thành tệp video thật (.webm) để lưu trữ hoặc chia sẻ.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero & Featured Record Section -->
+        <section id="world-record" class="space-y-8">
+            <!-- Hero Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="inline-flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cube-orange/20 text-cube-orange border border-cube-orange/30 flex items-center gap-1.5">
+                            <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                            Tệp đã tải hoàn tất (1/5)
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-400/25">
+                            Giải đấu: BIG CUBE 2012
+                        </span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+                        Kỉ lục Rubik <span class="bg-gradient-to-r from-cube-orange via-cube-yellow to-cube-blue bg-clip-text text-transparent">2x2 thế giới</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 font-medium">
+                        Kỉ lục gia thế giới <span class="text-white font-bold">CSS DVG rubix 2012</span> — Lưu trữ chính thức tại <span class="text-cube-orange font-bold">BIG CUBEs /vn</span> nhằm mục đích giải trí và vinh danh tốc độ.
+                    </p>
+                </div>
+
+                <!-- Status Pill -->
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-4 self-start lg:self-auto">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400 uppercase font-bold tracking-wider">Trạng thái tệp hiện tại</div>
+                        <div class="text-sm sm:text-base font-extrabold text-white">video_1.mp4 — Sẵn sàng phát</div>
+                        <div class="text-xs text-emerald-400">Các gói còn lại đang tải (Khung 100 giờ)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Video & Record Dashboard Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Left 7 Cols: Interactive Record Simulation Player -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl overflow-hidden flex flex-col border border-white/10 shadow-2xl">
+                    <!-- Player Top Bar -->
+                    <div class="px-5 py-3.5 bg-slate-950/80 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="flex h-3 w-3 relative">
+                                <span id="live-dot-ping" class="hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                <span id="live-dot" class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                            </span>
+                            <span class="font-mono text-xs sm:text-sm font-bold text-slate-200">video_1.mp4</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-slate-300">1080p • 60fps</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-slate-400 font-mono">
+                            <span>Mốc video:</span>
+                            <span id="sim-phase-badge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold border border-blue-400/30">
+                                Hoàn thành (0:54)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Video Stage (Matching frames from video_1.mp4) -->
+                    <div class="relative flex-1 min-h-[340px] sm:min-h-[400px] bg-gradient-to-br from-[#130d1d] via-[#0d1322] to-[#090d16] p-5 sm:p-7 flex flex-col justify-between overflow-hidden select-none">
+                        <!-- Background Neural/Particle Glow Effect (Inspired by 0:00-0:04 Intro) -->
+                        <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: radial-gradient(#6366f1 1px, transparent 1px), radial-gradient(#ff6b00 1px, transparent 1px); background-size: 36px 36px; background-position: 0 0, 18px 18px;"></div>
+                        
+                        <!-- Top Split: BIG CUBE Branding & Digital Electronic Timer (00:00:22.53) -->
+                        <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <!-- Top-left watermark matching video -->
+                            <div class="bg-slate-950/75 border border-white/10 px-3.5 py-2 rounded-2xl backdrop-blur-md">
+                                <div class="text-xs font-black tracking-widest text-cube-orange uppercase">BIG CUBE</div>
+                                <div class="text-xs sm:text-sm font-bold text-white">Kỉ lục gia thế giới CSS DVG rubix 2012</div>
+                            </div>
+
+                            <!-- Electronic Timer Box (Top-right in video_1.mp4) -->
+                            <div class="bg-black/90 border-2 border-slate-700/80 rounded-2xl px-5 py-3 shadow-2xl text-right self-end sm:self-auto">
+                                <div id="record-timer-display" class="font-mono text-3xl sm:text-4xl font-extrabold tracking-tight text-white tabular-nums">
+                                    00:00:<span class="text-cube-yellow">22</span><span class="text-xl sm:text-2xl text-cube-orange">.53</span>
+                                </div>
+                                <div class="flex items-center justify-end gap-1.5 mt-1">
+                                    <span id="timer-status-tag" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                                        VERIFIED • 22.53s
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Center Stage: Interactive 2x2 Rubik's Cube Visual Simulation -->
+                        <div class="relative z-10 my-6 flex flex-col items-center justify-center">
+                            <div id="cube-stage-visual" class="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center transition-transform duration-300">
+                                <!-- 2x2 Cube Face Grid Representation -->
+                                <div id="cube-2x2-grid" class="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-slate-950 border-2 border-slate-700 shadow-[0_0_40px_rgba(0,136,255,0.35)] transition-all duration-300">
+                                    <div class="cube-sticker w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-cube-blue shadow-inner transition-colors duration-200"></div>
+                                    <div class="cube-sticker w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-cube-blue shadow-inner transition-colors duration-200"></div>
+                                    <div class="cube-sticker w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-cube-blue shadow-inner transition-colors duration-200"></div>
+                                    <div class="cube-sticker w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-cube-blue shadow-inner transition-colors duration-200"></div>
+                                </div>
+                            </div>
+                            <p id="sim-caption" class="mt-3 text-xs sm:text-sm font-medium text-slate-300 bg-slate-950/75 px-4 py-1.5 rounded-full border border-white/10 text-center">
+                                Mặt xanh hoàn tất! Chốt kỉ lục chính thức ở giây thứ 22.53
+                            </p>
+                        </div>
+
+                        <!-- Bottom Lower-Third Banner (Inspired by video_1.mp4 blue angled lower-third) -->
+                        <div class="relative z-10">
+                            <div class="bg-gradient-to-r from-blue-700/90 via-indigo-700/90 to-blue-900/80 border-l-4 border-cube-yellow rounded-r-2xl rounded-bl-2xl px-4 py-3 shadow-xl backdrop-blur-md max-w-md">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div>
+                                        <div class="text-xs text-blue-200 font-medium">Thí sinh</div>
+                                        <div class="text-lg sm:text-xl font-black text-white tracking-tight">Đỗ Quyền Vinh</div>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
+                                            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                                            Cúp bạc CSS
+                                        </span>
+                                        <div class="text-xs text-blue-100 font-mono mt-1">Thời gian: <strong>22s (22.53s)</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Chapters & Controls -->
+                    <div class="p-4 sm:p-5 bg-slate-950/90 border-t border-white/10 space-y-4">
+                        <!-- Chapter Buttons (0:00 Intro, 0:31 Bắt đầu bấm giờ, 0:54 Hoàn thành 22.53s) -->
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="jumpToChapter('intro')" class="chapter-btn text-left p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 transition group">
+                                <div class="text-[11px] font-mono text-cube-orange font-bold">0:00</div>
+                                <div class="text-xs font-semibold text-slate-200 group-hover:text-white truncate">Intro BIG CUBE</div>
+                            </button>
+                            <button onclick="jumpToChapter('start')" class="chapter-btn text-left p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 transition group">
+                                <div class="text-[11px] font-mono text-cube-yellow font-bold">0:31</div>
+                                <div class="text-xs font-semibold text-slate-200 group-hover:text-white truncate">Bắt đầu bấm giờ</div>
+                            </button>
+                            <button onclick="jumpToChapter('finish')" class="chapter-btn text-left p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 transition group">
+                                <div class="text-[11px] font-mono text-emerald-400 font-bold">0:54</div>
+                                <div class="text-xs font-semibold text-slate-200 group-hover:text-white truncate">Hoàn thành 22.53s</div>
+                            </button>
+                        </div>
+
+                        <!-- Main Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button id="play-sim-btn" onclick="toggleRecordSimulation()" class="flex-1 min-w-[200px] py-3 px-5 rounded-xl font-bold text-sm bg-gradient-to-r from-cube-blue to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                <span id="play-sim-text">Phát mô phỏng giải Rubik</span>
+                            </button>
+                            <button id="btn-export-record-video-1" onclick="generateAndDownloadRecordVideo()" class="py-3 px-4 rounded-xl font-semibold text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i data-lucide="film" class="w-4 h-4 text-emerald-400"></i>
+                                <span>Tải video kỉ lục (.webm)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Contestant Profile & Record Metadata Card -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <!-- Contestant Spotlight Card -->
+                    <div class="glass-panel rounded-3xl p-6 border border-white/10 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Hồ sơ Kỉ lục gia</span>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                                    Hạng mục 2x2x2
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cube-orange via-amber-500 to-cube-yellow p-0.5 shadow-lg">
+                                    <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center font-black text-2xl text-white">
+                                        ĐV
+                                    </div>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-black text-white">Đỗ Quyền Vinh</h2>
+                                    <p class="text-sm text-slate-400">Thí sinh đại diện • BIG CUBEs /vn</p>
+                                </div>
+                            </div>
+
+                            <!-- Key Stats Grid -->
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-white/10">
+                                    <div class="text-xs text-slate-400 mb-1">Thành tích chính thức</div>
+                                    <div class="font-mono text-2xl font-black text-cube-yellow">22.53s</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">Hiển thị bảng: 22s</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-white/10">
+                                    <div class="text-xs text-slate-400 mb-1">Danh hiệu đạt được</div>
+                                    <div class="text-lg font-extrabold text-sky-300 flex items-center gap-1.5">
+                                        <i data-lucide="medal" class="w-5 h-5 text-slate-200"></i>
+                                        Cúp bạc CSS
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">CSS DVG rubix 2012</div>
+                                </div>
+                            </div>
+
+                            <!-- Details Table -->
+                            <div class="space-y-2.5 pt-2 text-sm">
+                                <div class="flex justify-between py-2 border-b border-white/5">
+                                    <span class="text-slate-400">Giải đấu:</span>
+                                    <span class="font-semibold text-white text-right">BIG CUBE - CSS DVG rubix 2012</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b border-white/5">
+                                    <span class="text-slate-400">Mốc kiểm tra (Inspection):</span>
+                                    <span class="font-mono text-slate-200">0:05 – 0:30 (25s)</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b border-white/5">
+                                    <span class="text-slate-400">Thời gian giải thực tế:</span>
+                                    <span class="font-mono text-emerald-400 font-bold">0:31 – 0:54 (22.53s)</span>
+                                </div>
+                                <div class="flex justify-between py-2">
+                                    <span class="text-slate-400">Tệp lưu trữ hiện tại:</span>
+                                    <span class="font-mono text-cube-orange font-semibold">video_1.mp4 (Đã tải xong)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Anti-scam / Entertainment Disclaimer Box -->
+                        <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/25 flex items-start gap-3">
+                            <i data-lucide="info" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <p class="text-xs text-emerald-100/90 leading-relaxed">
+                                <strong>Cam kết minh bạch từ BIG CUBEs /vn:</strong> Toàn bộ nội dung video, đồng hồ kỉ lục và kho dữ liệu 100 giờ đều phục vụ mục đích giải trí, giao lưu đam mê Rubik. Tuyệt đối không thu phí, không yêu cầu thông tin nhạy cảm và không lừa đảo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2.5: Chỗ Tải File Quay (Upload & Tải Video Quay Giải Rubik) -->
+        <section id="upload-video-zone" class="space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-emerald-500/25 shadow-[0_0_50px_-15px_rgba(16,185,129,0.2)] relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-cube-blue to-cube-orange"></div>
+
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                            Cổng Nộp &amp; Tải Video Quay Trực Tiếp
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">
+                            Chỗ Tải File Quay <span class="text-emerald-400">(Video Giải Rubik &amp; Quay Màn Hình)</span>
+                        </h2>
+                        <p class="text-sm text-slate-300">
+                            Kéo thả hoặc chọn file video quay từ thiết bị của bạn (<code class="text-cube-yellow font-mono">.mp4, .mov, .webm</code>) để đưa vào hàng đợi đồng bộ 100 giờ hoặc tải xuống tư liệu gốc.
+                        </p>
+                    </div>
+
+                    <!-- Quick Download Official File Button -->
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button id="btn-export-record-video-2" onclick="generateAndDownloadRecordVideo()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-white border border-white/15 transition flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="video" class="w-4 h-4 text-cube-orange"></i>
+                            Tải video mẫu kỉ lục 2x2 (.webm)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main 2-Column Upload & Preview Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6">
+                    <!-- Left 6 Cols: Dropzone + Video Preview -->
+                    <div class="lg:col-span-6 flex flex-col gap-4">
+                        <div id="video-dropzone" class="relative rounded-2xl border-2 border-dashed border-slate-600 hover:border-emerald-400 bg-slate-950/70 p-6 sm:p-8 text-center transition-all cursor-pointer group flex flex-col items-center justify-center min-h-[220px]">
+                            <input type="file" id="video-file-input" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden">
+                            
+                            <div id="dropzone-placeholder" class="space-y-3">
+                                <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+                                </div>
+                                <div>
+                                    <p class="text-base font-bold text-white">Kéo thả file video quay vào đây</p>
+                                    <p class="text-xs text-slate-400 mt-1">Hoặc <span class="text-emerald-400 underline font-semibold">nhấn để chọn file</span> từ máy tính / điện thoại (MP4, MOV, WEBM)</p>
+                                </div>
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-[11px] text-slate-400 font-mono">
+                                    Hỗ trợ video quay tay &amp; quay màn hình timer
+                                </div>
+                            </div>
+
+                            <!-- Selected File Info Bar -->
+                            <div id="selected-file-badge" class="hidden w-full mt-3 p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/30 flex items-center justify-between gap-2 text-left">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <i data-lucide="film" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                    <div class="truncate">
+                                        <div id="selected-file-name" class="text-xs sm:text-sm font-bold text-white truncate">video_quay.mp4</div>
+                                        <div id="selected-file-meta" class="text-[11px] font-mono text-emerald-300">0 MB • Sẵn sàng xem trước</div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="clearSelectedVideo(event)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 text-xs font-semibold transition cursor-pointer">
+                                    Đổi file
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Live Video Preview Box -->
+                        <div id="video-preview-wrapper" class="hidden rounded-2xl overflow-hidden bg-black border border-white/15 shadow-xl">
+                            <div class="px-4 py-2 bg-slate-900/90 border-b border-white/10 flex items-center justify-between text-xs">
+                                <span class="font-bold text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    Xem trước video quay của bạn
+                                </span>
+                                <span class="text-slate-400 font-mono">Local Preview</span>
+                            </div>
+                            <video id="video-preview-player" controls class="w-full max-h-[260px] object-contain bg-black"></video>
+                        </div>
+                    </div>
+
+                    <!-- Right 6 Cols: Metadata Form & Queue List -->
+                    <div class="lg:col-span-6 flex flex-col justify-between gap-5">
+                        <form id="upload-record-form" onsubmit="handleVideoUploadSubmit(event)" class="space-y-4 bg-slate-950/60 p-5 rounded-2xl border border-white/10">
+                            <div class="text-sm font-extrabold text-white flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-cube-orange"></i>
+                                Thông tin video quay giải Rubik
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="uploader-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Tên người quay / Thí sinh *</label>
+                                    <input type="text" id="uploader-name" required placeholder="VD: Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition">
+                                </div>
+                                <div>
+                                    <label for="cube-category" class="block text-xs font-semibold text-slate-300 mb-1.5">Loại khối Rubik *</label>
+                                    <select id="cube-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400 transition">
+                                        <option value="Rubik 2x2x2">Rubik 2x2x2 (Pocket Cube)</option>
+                                        <option value="Rubik 3x3x3">Rubik 3x3x3 (Tiêu chuẩn)</option>
+                                        <option value="Rubik 4x4x4">Rubik 4x4x4 (Big Cube)</option>
+                                        <option value="Rubik 5x5x5">Rubik 5x5x5 (Professor)</option>
+                                        <option value="Pyraminx / Skewb">Pyraminx / Skewb / Khác</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="solve-time-input" class="block text-xs font-semibold text-slate-300 mb-1.5">Thời gian thành tích (giây) *</label>
+                                    <input type="text" id="solve-time-input" required placeholder="VD: 18.45s" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm font-mono text-cube-yellow placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition">
+                                </div>
+                                <div>
+                                    <label for="video-note" class="block text-xs font-semibold text-slate-300 mb-1.5">Ghi chú giải trí</label>
+                                    <input type="text" id="video-note" placeholder="VD: Quay bằng điện thoại 60fps" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 via-teal-500 to-cube-blue hover:brightness-110 text-slate-950 shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i data-lucide="cloud-upload" class="w-5 h-5"></i>
+                                Tải Lên Kho Lưu Trữ (100h Queue)
+                            </button>
+                        </form>
+
+                        <!-- Uploaded Videos Live Queue -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-300 uppercase tracking-wider">Danh sách file quay vừa tải lên</span>
+                                <span id="uploaded-count-badge" class="font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">1 tệp mẫu</span>
+                            </div>
+                            <div id="user-uploaded-list" class="space-y-2.5 max-h-[210px] overflow-y-auto pr-1">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: 100-Hour Download Queue & Archive Dashboard -->
+        <section id="download-100h" class="space-y-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-blue-500/20 shadow-[0_0_50px_-15px_rgba(0,136,255,0.25)] relative overflow-hidden">
+                <!-- Decorative Top Gradient Line -->
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cube-orange via-cube-yellow to-cube-blue"></div>
+
+                <!-- Header & 100-Hour Countdown Clock -->
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6 pb-6 border-b border-white/10">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="hard-drive-download" class="w-3.5 h-3.5 animate-bounce"></i>
+                            Hệ thống đồng bộ kho lưu trữ lớn
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">
+                            Còn lại đang tải — <span class="text-cube-yellow">Phải tải hết trong 100 giờ</span>
+                        </h2>
+                        <p class="text-sm text-slate-300">
+                            Hiện tại mới chỉ có tệp <strong class="text-white">Kỉ lục Rubik 2x2 thế giới</strong> hoàn tất. Các gói dữ liệu khổng lồ còn lại đang được máy chủ BIG CUBEs /vn truyền tải liên tục trong khung thời gian 100 giờ.
+                        </p>
+                    </div>
+
+                    <!-- Real-time 100-Hour Countdown Box -->
+                    <div class="bg-slate-950/90 border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 shrink-0">
+                        <div class="text-center sm:text-left">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-cube-orange flex items-center justify-center sm:justify-start gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-cube-orange animate-ping"></span>
+                                Thời gian còn lại (100 Giờ)
+                            </div>
+                            <div id="countdown-100h" class="font-mono text-3xl sm:text-4xl font-black text-white tracking-wider mt-1 tabular-nums">
+                                99:59:59
+                            </div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Giờ : Phút : Giây (Đang đếm ngược trực tiếp)</div>
+                        </div>
+                        <div class="h-10 w-[1px] bg-white/10 hidden sm:block"></div>
+                        <div class="flex flex-col gap-2 w-full sm:w-auto">
+                            <button onclick="boostDownloadSimulation()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-cube-blue hover:bg-blue-500 text-white transition flex items-center justify-center gap-1.5 shadow-lg shadow-blue-500/20 cursor-pointer">
+                                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                Tăng tốc gói tin (+0.5%)
+                            </button>
+                            <button onclick="checkPacketIntegrity()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i data-lucide="radar" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                Kiểm tra máy chủ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="py-6 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                        <div class="flex items-center gap-2 font-bold text-white">
+                            <span>Tiến độ tổng thể kho lưu trữ BIG CUBEs /vn</span>
+                            <span id="network-speed-badge" class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-400/30">
+                                18.4 MB/s
+                            </span>
+                        </div>
+                        <div class="font-mono font-bold text-cube-yellow">
+                            <span id="overall-percent">24.80</span>% <span class="text-slate-400 font-normal text-xs">(1/5 gói hoàn tất)</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-4 bg-slate-950 rounded-full p-1 border border-white/10 overflow-hidden">
+                        <div id="overall-progress-bar" class="h-full rounded-full bg-gradient-to-r from-cube-orange via-cube-yellow to-cube-blue progress-striped transition-all duration-500" style="width: 24.8%;"></div>
+                    </div>
+                </div>
+
+                <!-- Download Queue Cards Grid -->
+                <div id="download-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <!-- Rendered dynamically via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Mini Speedcube Timer & Community Challenge -->
+        <section id="speed-timer" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Interactive Speedcube Timer -->
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col justify-between space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-cube-orange">Khu vực giải trí tương tác</span>
+                        <h3 class="text-2xl font-black text-white mt-0.5">Bộ Bấm Giờ Rubik (2x2 Challenge)</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300">
+                        Mục tiêu phá kỉ lục: <strong class="text-cube-yellow">22.53s</strong>
+                    </span>
+                </div>
+
+                <!-- Scramble Display -->
+                <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase text-slate-400">Công thức tráo (Scramble 2x2):</span>
+                        <code id="scramble-text" class="font-mono text-sm sm:text-base font-bold text-cube-blue">R U' F2 R2 U' R F U2 R'</code>
+                    </div>
+                    <button onclick="generateNewScramble()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white transition flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        Tráo mới
+                    </button>
+                </div>
+
+                <!-- Main Timer Pad -->
+                <div id="user-timer-pad" onclick="toggleUserTimer()" class="rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-dashed border-slate-700 hover:border-cube-orange/70 p-8 sm:p-10 text-center cursor-pointer transition-all select-none group">
+                    <div id="user-timer-display" class="font-mono text-5xl sm:text-7xl font-black text-white tracking-tight tabular-nums group-hover:scale-[1.02] transition-transform">
+                        00.00
+                    </div>
+                    <p id="user-timer-hint" class="mt-3 text-xs sm:text-sm text-slate-400 font-medium">
+                        Nhấn phím <kbd class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-600 font-mono">Space</kbd> hoặc <span class="text-cube-orange font-semibold">chạm vào khung này</span> để Bắt đầu / Dừng
+                    </p>
+                    <div id="user-record-result" class="mt-3 hidden"></div>
+                </div>
+
+                <!-- Controls Footer -->
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>Chế độ: Giải trí tự do (WCA 2x2 Style)</span>
+                    <button onclick="resetUserTimer()" class="text-slate-300 hover:text-white underline cursor-pointer">Đặt lại 00.00</button>
+                </div>
+            </div>
+
+            <!-- Leaderboard & Community Info -->
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-black text-white flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-cube-yellow"></i>
+                            Bảng Xếp Hạng Giải Trí
+                        </h3>
+                        <span class="text-xs text-slate-400">Mùa giải CSS DVG</span>
+                    </div>
+
+                    <div id="leaderboard-list" class="space-y-3">
+                        <!-- Rank 1: Official Record from video_1.mp4 -->
+                        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 to-slate-900/90 border border-amber-400/30 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-cube-yellow text-slate-950 font-black text-sm flex items-center justify-center">1</span>
+                                <div>
+                                    <div class="font-bold text-white text-sm flex items-center gap-1.5">
+                                        Đỗ Quyền Vinh
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300">Cúp bạc CSS</span>
+                                    </div>
+                                    <div class="text-xs text-slate-400">Kỉ lục 2x2 thế giới • video_1.mp4</div>
+                                </div>
+                            </div>
+                            <div class="font-mono font-black text-base text-cube-yellow">22.53s</div>
+                        </div>
+
+                        <!-- Placeholder rows for user's personal bests -->
+                        <div id="user-best-slot" class="p-3.5 rounded-2xl bg-slate-900/80 border border-white/10 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-sm flex items-center justify-center">2</span>
+                                <div>
+                                    <div class="font-bold text-slate-200 text-sm">Lượt thử của bạn</div>
+                                    <div id="user-best-sub" class="text-xs text-slate-400">Hãy bấm đồng hồ bên cạnh để ghi danh!</div>
+                                </div>
+                            </div>
+                            <div id="user-best-time" class="font-mono font-bold text-sm text-slate-400">--.--s</div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-slate-900/50 border border-white/5 flex items-center justify-between opacity-75">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-400 font-bold text-sm flex items-center justify-center">3</span>
+                                <div>
+                                    <div class="font-semibold text-slate-300 text-sm">Kỉ lục 3x3 Thế giới</div>
+                                    <div class="text-xs text-blue-400">Đang tải trong gói 100 giờ...</div>
+                                </div>
+                            </div>
+                            <div class="font-mono text-xs text-slate-500">Đang tải</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fun Fact Box -->
+                <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/10 space-y-1.5">
+                    <div class="text-xs font-bold text-cube-blue uppercase tracking-wider">Bạn có biết?</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Khối Rubik 2x2 (Pocket Cube) có tổng cộng 3.674.160 trạng thái hoán vị. Bạn có thể tự luyện tập ngay trên bộ bấm giờ ở trang này trong lúc chờ kho dữ liệu 100 giờ hoàn tất!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-slate-950/90 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-xl">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl font-black text-white">BIG CUBEs</span>
+                        <span class="px-1.5 py-0.5 text-xs font-extrabold rounded bg-cube-orange text-slate-950">/vn</span>
+                        <span class="ml-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            Không lừa đảo • 100% Giải trí
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Nền tảng giải trí cộng đồng Speedcubing Việt Nam. Lưu trữ kỉ lục Rubik 2x2 thế giới của thí sinh Đỗ Quyền Vinh (22.53s - Cúp bạc CSS) và hệ thống đồng bộ dữ liệu 100 giờ hoàn toàn miễn phí.
+                    </p>
+                </div>
+
+                <div class="text-xs text-slate-500 space-y-1 md:text-right">
+                    <p class="text-slate-300 font-semibold">© 2026 BIG CUBEs /vn — Cộng đồng Rubik Giải Trí</p>
+                    <p>Mọi số liệu và tiến trình tải 100 giờ được thiết kế phục vụ trải nghiệm giải trí trực quan.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Khởi tạo biểu tượng Lucide
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hệ thống thông báo Toast thay thế alert()
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'border-blue-500/40 bg-slate-900/95 text-blue-200',
+                success: 'border-emerald-500/40 bg-slate-900/95 text-emerald-200',
+                warning: 'border-amber-500/40 bg-slate-900/95 text-amber-200'
+            };
+            toast.className = `pointer-events-auto p-4 rounded-2xl border shadow-2xl backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-white">${title}</div>
+                        <div class="text-xs mt-1 leading-relaxed opacity-90">${message}</div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-slate-400 hover:text-white text-xs font-bold">✕</button>
+                </div>
+            `;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        // ==========================================
+        // 1. MÔ PHỎNG VIDEO KỈ LỤC 2x2 (22.53 GIÂY)
+        // ==========================================
+        let simInterval = null;
+        let isSimPlaying = false;
+        const TARGET_RECORD_SECONDS = 22.53;
+        const stickerColors = ['bg-cube-orange', 'bg-cube-blue', 'bg-cube-yellow', 'bg-cube-green', 'bg-cube-red', 'bg-white'];
+
+        function updateTimerDisplay(seconds) {
+            const display = document.getElementById('record-timer-display');
+            const whole = Math.floor(seconds);
+            const hundredths = Math.round((seconds - whole) * 100);
+            const wholeStr = String(whole).padStart(2, '0');
+            const hunStr = String(hundredths).padStart(2, '0');
+            display.innerHTML = `00:00:<span class="text-cube-yellow">${wholeStr}</span><span class="text-xl sm:text-2xl text-cube-orange">.${hunStr}</span>`;
+        }
+
+        function scrambleCubeStickers(solved = false) {
+            const stickers = document.querySelectorAll('.cube-sticker');
+            stickers.forEach((sticker, idx) => {
+                sticker.className = 'cube-sticker w-11 h-11 sm:w-12 sm:h-12 rounded-lg shadow-inner transition-colors duration-200 ';
+                if (solved) {
+                    sticker.classList.add('bg-cube-blue');
+                } else {
+                    const randomColor = stickerColors[(idx + Math.floor(Math.random() * stickerColors.length)) % stickerColors.length];
+                    sticker.classList.add(randomColor);
+                }
+            });
+        }
+
+        function jumpToChapter(chapter) {
+            stopRecordSimulation();
+            const badge = document.getElementById('sim-phase-badge');
+            const caption = document.getElementById('sim-caption');
+            const statusTag = document.getElementById('timer-status-tag');
+
+            if (chapter === 'intro') {
+                updateTimerDisplay(0.00);
+                scrambleCubeStickers(false);
+                badge.textContent = 'Intro (0:00)';
+                caption.textContent = '0:00 — Giới thiệu giải đấu BIG CUBE: Kỉ lục gia thế giới CSS DVG rubix 2012';
+                statusTag.textContent = 'STANDBY • 00.00s';
+                statusTag.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-slate-700/60 text-slate-300';
+            } else if (chapter === 'start') {
+                updateTimerDisplay(0.55);
+                scrambleCubeStickers(false);
+                badge.textContent = 'Đang giải (0:31)';
+                caption.textContent = '0:31 — Thí sinh Đỗ Quyền Vinh đặt khối xuống và bắt đầu tính giờ!';
+                statusTag.textContent = 'RUNNING...';
+                statusTag.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30';
+            } else if (chapter === 'finish') {
+                updateTimerDisplay(22.53);
+                scrambleCubeStickers(true);
+                badge.textContent = 'Hoàn thành (0:54)';
+                caption.textContent = '0:54 — Hoàn thành khối 2x2 mặt xanh! Thành tích chính thức: 22.53s (Cúp bạc CSS)';
+                statusTag.textContent = 'VERIFIED • 22.53s';
+                statusTag.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+            }
+        }
+
+        function stopRecordSimulation() {
+            if (simInterval) {
+                clearInterval(simInterval);
+                simInterval = null;
+            }
+            isSimPlaying = false;
+            document.getElementById('play-sim-text').textContent = 'Phát mô phỏng giải Rubik';
+            document.getElementById('live-dot-ping').classList.add('hidden');
+        }
+
+        function toggleRecordSimulation() {
+            if (isSimPlaying) {
+                stopRecordSimulation();
+                return;
+            }
+
+            isSimPlaying = true;
+            document.getElementById('play-sim-text').textContent = 'Đang chạy mô phỏng (Dừng)';
+            document.getElementById('live-dot-ping').classList.remove('hidden');
+
+            const badge = document.getElementById('sim-phase-badge');
+            const caption = document.getElementById('sim-caption');
+            const statusTag = document.getElementById('timer-status-tag');
+            const cubeVisual = document.getElementById('cube-stage-visual');
+
+            badge.textContent = 'Đang chạy (0:31 → 0:54)';
+            statusTag.textContent = 'SOLVING...';
+            statusTag.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30';
+
+            let currentTime = 0.00;
+            const stepMs = 40; // Cập nhật mỗi 40ms
+            // Tăng tốc nhẹ 2.5x để người xem trải nghiệm trọn vẹn 22.53s trong khoảng 9 giây mượt mà
+            const timeIncrement = (stepMs / 1000) * 2.5; 
+            let tickCount = 0;
+
+            simInterval = setInterval(() => {
+                currentTime += timeIncrement;
+                tickCount++;
+
+                if (tickCount % 4 === 0) {
+                    scrambleCubeStickers(false);
+                    cubeVisual.style.transform = `rotate(${(tickCount % 3 - 1) * 6}deg) scale(1.04)`;
+                }
+
+                if (currentTime >= TARGET_RECORD_SECONDS) {
+                    currentTime = TARGET_RECORD_SECONDS;
+                    updateTimerDisplay(currentTime);
+                    scrambleCubeStickers(true);
+                    cubeVisual.style.transform = 'rotate(0deg) scale(1)';
+                    badge.textContent = 'Hoàn thành (0:54)';
+                    caption.textContent = 'Chúc mừng Đỗ Quyền Vinh! Hoàn tất kỉ lục Rubik 2x2 thế giới trong 22.53 giây!';
+                    statusTag.textContent = 'VERIFIED • 22.53s';
+                    statusTag.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+                    stopRecordSimulation();
+                    showToast('Hoàn tất mô phỏng kỉ lục!', 'Thí sinh Đỗ Quyền Vinh đạt 22.53s (Cúp bạc CSS) tại BIG CUBEs /vn.', 'success');
+                } else {
+                    updateTimerDisplay(currentTime);
+                    caption.textContent = `Đang xoay thuật toán 2x2... (${currentTime.toFixed(2)}s / 22.53s)`;
+                }
+            }, stepMs);
+        }
+
+        // Kết xuất trực tiếp file VIDEO thực sự (.webm / .mp4) từ HTML5 Canvas + MediaRecorder
+        let isRenderingVideo = false;
+        async function generateAndDownloadRecordVideo() {
+            if (isRenderingVideo) {
+                showToast('Đang kết xuất video...', 'Vui lòng chờ vài giây để hệ thống hoàn tất ghi hình video kỉ lục 2x2.', 'info');
+                return;
+            }
+
+            if (typeof MediaRecorder === 'undefined') {
+                showToast('Trình duyệt chưa hỗ trợ ghi hình', 'Vui lòng dùng Chrome, Edge hoặc Cốc Cốc phiên bản mới để xuất video.', 'warning');
+                return;
+            }
+
+            isRenderingVideo = true;
+            const btn1 = document.getElementById('btn-export-record-video-1');
+            const btn2 = document.getElementById('btn-export-record-video-2');
+            if (btn1) btn1.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-cube-yellow animate-spin"></i><span>Đang tạo video...</span>`;
+            if (btn2) btn2.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 text-cube-yellow animate-spin"></i><span>Đang xuất video...</span>`;
+            lucide.createIcons();
+
+            showToast('Đang tạo tệp video kỉ lục 2x2...', 'Hệ thống đang ghi hình trực tiếp video mô phỏng Đỗ Quyền Vinh (22.53s) để mở bằng trình phát video.', 'info');
+
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1280;
+                canvas.height = 720;
+                const ctx = canvas.getContext('2d');
+
+                // Chọn định dạng video chuẩn mà trình duyệt hỗ trợ (ưu tiên webm/mp4 video stream)
+                const mimeCandidates = [
+                    'video/webm;codecs=vp9',
+                    'video/webm;codecs=vp8',
+                    'video/webm',
+                    'video/mp4'
+                ];
+                let selectedMime = '';
+                for (const mime of mimeCandidates) {
+                    if (MediaRecorder.isTypeSupported(mime)) {
+                        selectedMime = mime;
+                        break;
+                    }
+                }
+
+                const stream = canvas.captureStream(30);
+                const recorder = selectedMime
+                    ? new MediaRecorder(stream, { mimeType: selectedMime, videoBitsPerSecond: 3500000 })
+                    : new MediaRecorder(stream);
+
+                const chunks = [];
+                recorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+
+                const recordingFinished = new Promise((resolve) => {
+                    recorder.onstop = () => {
+                        const finalMime = recorder.mimeType || selectedMime || 'video/webm';
+                        const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
+                        const videoBlob = new Blob(chunks, { type: finalMime });
+                        const videoUrl = URL.createObjectURL(videoBlob);
+
+                        const a = document.createElement('a');
+                        a.style.display = 'none';
+                        a.href = videoUrl;
+                        a.download = `BIG_CUBEs_vn_KiLuc_2x2_DoQuyenVinh_22.53s.${ext}`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(videoUrl), 10000);
+                        resolve(ext);
+                    };
+                });
+
+                recorder.start(100);
+
+                // Vẽ 135 khung hình (~4.5 giây ở 30fps): chạy đồng hồ từ 00.00s đến 22.53s và khóa mặt xanh
+                const totalFrames = 135;
+                const solveEndFrame = 105;
+                const palette = ['#FF6B00', '#0088FF', '#FFD500', '#00C853', '#FF1744', '#F8FAFC'];
+                let currentStickers = ['#FF6B00', '#FFD500', '#00C853', '#FF1744'];
+
+                for (let frame = 0; frame <= totalFrames; frame++) {
+                    const isSolved = frame >= solveEndFrame;
+                    const progressRatio = Math.min(1, frame / solveEndFrame);
+                    const simSeconds = isSolved ? 22.53 : +(progressRatio * 22.53).toFixed(2);
+
+                    if (!isSolved && frame % 6 === 0) {
+                        currentStickers = [
+                            palette[(frame + 1) % palette.length],
+                            palette[(frame + 3) % palette.length],
+                            palette[(frame + 2) % palette.length],
+                            palette[(frame + 4) % palette.length]
+                        ];
+                    } else if (isSolved) {
+                        currentStickers = ['#0088FF', '#0088FF', '#0088FF', '#0088FF'];
+                    }
+
+                    // Nền tối Speedcubing
+                    const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                    bgGrad.addColorStop(0, '#090D16');
+                    bgGrad.addColorStop(0.5, '#111827');
+                    bgGrad.addColorStop(1, '#07090E');
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Header thương hiệu BIG CUBEs /vn
+                    ctx.fillStyle = '#FF6B00';
+                    ctx.font = '900 28px Inter, sans-serif';
+                    ctx.fillText('BIG CUBEs /vn', 56, 72);
+
+                    ctx.fillStyle = '#CBD5E1';
+                    ctx.font = '600 20px Inter, sans-serif';
+                    ctx.fillText('Kỉ lục Rubik 2x2 thế giới • CSS DVG rubix 2012 (Giải trí - Không lừa đảo)', 56, 106);
+
+                    // Khung đồng hồ điện tử góc phải
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+                    ctx.beginPath();
+                    ctx.roundRect(840, 42, 384, 118, 20);
+                    ctx.fill();
+                    ctx.strokeStyle = isSolved ? '#10B981' : '#334155';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+
+                    ctx.fillStyle = isSolved ? '#FFD500' : '#FFFFFF';
+                    ctx.font = '800 54px monospace';
+                    ctx.fillText(`00:00:${simSeconds.toFixed(2).padStart(5, '0')}`, 870, 108);
+
+                    ctx.fillStyle = isSolved ? '#34D399' : '#60A5FA';
+                    ctx.font = '700 16px monospace';
+                    ctx.fillText(isSolved ? 'VERIFIED RECORD • 22.53s' : 'SOLVING 2x2 CUBE...', 872, 140);
+
+                    // Vẽ khối Rubik 2x2 ở trung tâm
+                    ctx.save();
+                    ctx.translate(640, 355);
+                    if (!isSolved) {
+                        ctx.rotate(Math.sin(frame * 0.25) * 0.12);
+                    }
+                    ctx.fillStyle = '#020617';
+                    ctx.beginPath();
+                    ctx.roundRect(-125, -125, 250, 250, 28);
+                    ctx.fill();
+                    ctx.strokeStyle = isSolved ? '#0088FF' : '#475569';
+                    ctx.lineWidth = 5;
+                    ctx.stroke();
+
+                    const coords = [
+                        [-102, -102],
+                        [8, -102],
+                        [-102, 8],
+                        [8, 8]
+                    ];
+                    coords.forEach(([sx, sy], i) => {
+                        ctx.fillStyle = currentStickers[i];
+                        ctx.beginPath();
+                        ctx.roundRect(sx, sy, 94, 94, 16);
+                        ctx.fill();
+                    });
+                    ctx.restore();
+
+                    // Lower-Third thông tin thí sinh Đỗ Quyền Vinh
+                    const barGrad = ctx.createLinearGradient(56, 560, 740, 665);
+                    barGrad.addColorStop(0, '#1D4ED8');
+                    barGrad.addColorStop(1, '#312E81');
+                    ctx.fillStyle = barGrad;
+                    ctx.beginPath();
+                    ctx.roundRect(56, 560, 680, 105, 20);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#93C5FD';
+                    ctx.font = '600 18px Inter, sans-serif';
+                    ctx.fillText('Thí sinh kỉ lục gia', 84, 595);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '900 34px Inter, sans-serif';
+                    ctx.fillText('Đỗ Quyền Vinh', 84, 638);
+
+                    ctx.fillStyle = '#FDE047';
+                    ctx.font = '800 22px Inter, sans-serif';
+                    ctx.fillText('Cúp bạc CSS • 22.53s', 450, 624);
+
+                    await new Promise((r) => setTimeout(r, 33));
+                }
+
+                recorder.stop();
+                const ext = await recordingFinished;
+                showToast('Tải video thành công!', `Đã xuất tệp video thực sự (.${ext}) của kỉ lục Đỗ Quyền Vinh về máy.`, 'success');
+            } catch (err) {
+                showToast('Lỗi kết xuất video', 'Không thể tạo luồng video trên trình duyệt này. Hãy thử tải lên file video quay của bạn.', 'warning');
+            } finally {
+                isRenderingVideo = false;
+                if (btn1) btn1.innerHTML = `<i data-lucide="film" class="w-4 h-4 text-emerald-400"></i><span>Tải video kỉ lục (.webm)</span>`;
+                if (btn2) btn2.innerHTML = `<i data-lucide="video" class="w-4 h-4 text-cube-orange"></i>Tải video mẫu kỉ lục 2x2 (.webm)`;
+                lucide.createIcons();
+            }
+        }
+
+        // ==========================================
+        // 2. KHO LƯU TRỮ ĐANG TẢI & ĐẾM NGƯỢC 100 GIỜ
+        // ==========================================
+        let remainingSeconds100H = 100 * 3600 - 1; // 99:59:59
+        let overallPercent = 24.80;
+
+        const downloadPackages = [
+            {
+                id: 'pkg-2x2',
+                name: 'Gói 01: Kỉ lục Rubik 2x2 Thế giới (video_1.mp4)',
+                desc: 'Thí sinh Đỗ Quyền Vinh • 22.53s • Cúp bạc CSS',
+                size: '148 MB / 148 MB',
+                progress: 100,
+                speed: 'Hoàn tất',
+                eta: 'Đã sẵn sàng xem',
+                status: 'completed'
+            },
+            {
+                id: 'pkg-3x3',
+                name: 'Gói 02: Kỉ lục Rubik 3x3 Thế giới (Full Archive)',
+                desc: 'Tổng hợp các lượt giải siêu tốc dưới 5 giây & phân tích từng bước',
+                size: '14.2 GB / 68.0 GB',
+                progress: 20.8,
+                speed: '6.4 MB/s',
+                eta: 'Còn ~94 giờ 15 phút',
+                status: 'loading'
+            },
+            {
+                id: 'pkg-4x4-5x5',
+                name: 'Gói 03: Kỉ lục Rubik 4x4 & 5x5 Big Cubes',
+                desc: 'Chuyên mục Big Cubes tâm điểm của hệ thống BIG CUBEs /vn',
+                size: '9.6 GB / 85.0 GB',
+                progress: 11.3,
+                speed: '5.1 MB/s',
+                eta: 'Còn ~97 giờ 40 phút',
+                status: 'loading'
+            },
+            {
+                id: 'pkg-tournament',
+                name: 'Gói 04: Giải đấu BIG CUBE Mở rộng & Tài liệu CSS DVG',
+                desc: 'Toàn bộ tư liệu hậu trường & bảng điểm lịch sử từ 2012',
+                size: '6.1 GB / 42.0 GB',
+                progress: 14.5,
+                speed: '4.2 MB/s',
+                eta: 'Còn ~96 giờ 10 phút',
+                status: 'loading'
+            },
+            {
+                id: 'pkg-alg',
+                name: 'Gói 05: Bộ sưu tập công thức CFOP, Ortega & CLL',
+                desc: 'Thư viện hơn 200 thuật toán xoay Rubik 2x2 và 3x3 trực quan',
+                size: '1.8 GB / 12.0 GB',
+                progress: 15.0,
+                speed: '2.7 MB/s',
+                eta: 'Còn ~95 giờ 05 phút',
+                status: 'loading'
+            }
+        ];
+
+        function renderDownloadPackages() {
+            const grid = document.getElementById('download-items-grid');
+            grid.innerHTML = downloadPackages.map(pkg => {
+                const isDone = pkg.status === 'completed';
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/85 border ${isDone ? 'border-emerald-500/35' : 'border-white/10'} glass-card-hover flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full ${isDone ? 'bg-emerald-400' : 'bg-cube-blue animate-pulse'}"></span>
+                                    <h4 class="font-bold text-sm sm:text-base text-white">${pkg.name}</h4>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">${pkg.desc}</p>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-blue-500/15 text-blue-300 border border-blue-400/25'}">
+                                ${isDone ? 'ĐÃ TẢI XONG' : 'Loading...'}
+                            </span>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs font-mono">
+                                <span class="text-slate-400">${pkg.size} • <strong class="${isDone ? 'text-emerald-400' : 'text-cube-blue'}">${pkg.speed}</strong></span>
+                                <span class="font-bold text-white">${pkg.progress.toFixed(1)}%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-white/5">
+                                <div class="h-full rounded-full transition-all duration-500 ${isDone ? 'bg-emerald-500' : 'bg-gradient-to-r from-cube-blue to-cube-orange progress-striped'}" style="width: ${pkg.progress}%;"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
+                                <span>Khung giới hạn: 100 giờ</span>
+                                <span>${pkg.eta}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatCountdown100H(totalSec) {
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // Cập nhật đồng hồ đếm ngược 100 giờ & tiến trình tải mỗi giây
+        setInterval(() => {
+            if (remainingSeconds100H > 0) {
+                remainingSeconds100H--;
+                document.getElementById('countdown-100h').textContent = formatCountdown100H(remainingSeconds100H);
+            }
+
+            // Tăng nhẹ phần trăm mô phỏng theo thời gian thực
+            downloadPackages.forEach(pkg => {
+                if (pkg.status === 'loading' && pkg.progress < 99.9) {
+                    pkg.progress = Math.min(99.9, pkg.progress + 0.01);
+                }
+            });
+
+            const avgProgress = downloadPackages.reduce((acc, p) => acc + p.progress, 0) / downloadPackages.length;
+            overallPercent = avgProgress;
+            document.getElementById('overall-percent').textContent = overallPercent.toFixed(2);
+            document.getElementById('overall-progress-bar').style.width = `${overallPercent}%`;
+
+            // Dao động tốc độ mạng chân thực
+            const randomSpeed = (16.8 + Math.random() * 4.5).toFixed(1);
+            document.getElementById('network-speed-badge').textContent = `${randomSpeed} MB/s`;
+
+            renderDownloadPackages();
+        }, 1000);
+
+        function boostDownloadSimulation() {
+            downloadPackages.forEach(pkg => {
+                if (pkg.status === 'loading' && pkg.progress < 99.5) {
+                    pkg.progress = Math.min(99.5, pkg.progress + 1.2);
+                }
+            });
+            renderDownloadPackages();
+            showToast('Đã kích hoạt Turbo Sync!', 'Tăng tốc truyền tải các gói dữ liệu còn lại trong khung 100 giờ.', 'info');
+        }
+
+        function checkPacketIntegrity() {
+            showToast('Máy chủ BIG CUBEs /vn ổn định', 'Kết nối an toàn 100%, không mã độc, không lừa đảo. Gói 2x2 đã sẵn sàng, các gói còn lại sẽ hoàn tất đúng hạn 100 giờ.', 'success');
+        }
+
+        // Khởi tạo danh sách gói tải lần đầu
+        renderDownloadPackages();
+
+        // ==========================================
+        // 2.5 CHỖ TẢI FILE QUAY (UPLOAD & DOWNLOAD VIDEO)
+        // ==========================================
+        let currentSelectedVideoFile = null;
+        let currentSelectedVideoUrl = null;
+
+        const uploadedVideoQueue = [
+            {
+                id: 'vid-sample-1',
+                fileName: 'BIG_CUBE_2x2_DoQuyenVinh_22.53s.webm',
+                uploader: 'Đỗ Quyền Vinh (Cúp bạc CSS)',
+                category: 'Rubik 2x2x2',
+                timeResult: '22.53s',
+                sizeText: 'Video kỉ lục gốc',
+                progress: 100,
+                status: 'completed',
+                blobUrl: null
+            }
+        ];
+
+        const dropzone = document.getElementById('video-dropzone');
+        const fileInput = document.getElementById('video-file-input');
+
+        dropzone.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                fileInput.click();
+            }
+        });
+
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('border-emerald-400', 'bg-emerald-950/20');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('border-emerald-400', 'bg-emerald-950/20');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('border-emerald-400', 'bg-emerald-950/20');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                handleChosenVideoFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleChosenVideoFile(e.target.files[0]);
+            }
+        });
+
+        function handleChosenVideoFile(file) {
+            if (!file.type.startsWith('video/') && !file.name.match(/\.(mp4|mov|webm|mkv|avi)$/i)) {
+                showToast('Định dạng chưa hỗ trợ', 'Vui lòng chọn file video quay (.mp4, .mov, .webm).', 'warning');
+                return;
+            }
+
+            if (currentSelectedVideoUrl) {
+                URL.revokeObjectURL(currentSelectedVideoUrl);
+            }
+
+            currentSelectedVideoFile = file;
+            currentSelectedVideoUrl = URL.createObjectURL(file);
+
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+            document.getElementById('selected-file-name').textContent = file.name;
+            document.getElementById('selected-file-meta').textContent = `${sizeMB} MB • ${file.type || 'video/mp4'}`;
+            document.getElementById('selected-file-badge').classList.remove('hidden');
+
+            const previewWrapper = document.getElementById('video-preview-wrapper');
+            const previewPlayer = document.getElementById('video-preview-player');
+            previewPlayer.src = currentSelectedVideoUrl;
+            previewWrapper.classList.remove('hidden');
+
+            showToast('Đã chọn file quay!', `Tệp "${file.name}" (${sizeMB} MB) đã sẵn sàng để tải lên kho 100 giờ.`, 'info');
+        }
+
+        function clearSelectedVideo(event) {
+            if (event) event.stopPropagation();
+            currentSelectedVideoFile = null;
+            if (currentSelectedVideoUrl) {
+                URL.revokeObjectURL(currentSelectedVideoUrl);
+                currentSelectedVideoUrl = null;
+            }
+            fileInput.value = '';
+            document.getElementById('selected-file-badge').classList.add('hidden');
+            document.getElementById('video-preview-wrapper').classList.add('hidden');
+            document.getElementById('video-preview-player').removeAttribute('src');
+        }
+
+        function handleVideoUploadSubmit(event) {
+            event.preventDefault();
+            const uploader = document.getElementById('uploader-name').value.trim();
+            const category = document.getElementById('cube-category').value;
+            const timeResult = document.getElementById('solve-time-input').value.trim();
+            const note = document.getElementById('video-note').value.trim();
+
+            const fileName = currentSelectedVideoFile
+                ? currentSelectedVideoFile.name
+                : `Quay_Giai_${category.replace(/\s+/g, '')}_${uploader.replace(/\s+/g, '')}.mp4`;
+            const sizeText = currentSelectedVideoFile
+                ? `${(currentSelectedVideoFile.size / (1024 * 1024)).toFixed(2)} MB`
+                : '34.50 MB (Mô phỏng)';
+            const savedBlobUrl = currentSelectedVideoUrl;
+
+            const newEntry = {
+                id: 'vid-' + Date.now(),
+                fileName,
+                uploader: note ? `${uploader} (${note})` : uploader,
+                category,
+                timeResult,
+                sizeText,
+                progress: 8,
+                status: 'uploading',
+                blobUrl: savedBlobUrl
+            };
+
+            uploadedVideoQueue.unshift(newEntry);
+            renderUserUploadedList();
+
+            // Giữ blobUrl cho danh sách tải xuống nên không revoke ngay
+            currentSelectedVideoFile = null;
+            currentSelectedVideoUrl = null;
+            fileInput.value = '';
+            document.getElementById('selected-file-badge').classList.add('hidden');
+            document.getElementById('video-preview-wrapper').classList.add('hidden');
+            document.getElementById('upload-record-form').reset();
+
+            showToast('Đang tải lên kho 100 giờ!', `Video "${fileName}" của ${uploader} đã được thêm vào hàng đợi đồng bộ.`, 'success');
+
+            // Hiệu ứng thanh tiến trình tải lên mượt mà
+            const uploadTimer = setInterval(() => {
+                if (newEntry.progress < 100) {
+                    newEntry.progress = Math.min(100, newEntry.progress + Math.floor(Math.random() * 16) + 9);
+                    if (newEntry.progress >= 100) {
+                        newEntry.status = 'completed';
+                        clearInterval(uploadTimer);
+                        showToast('Tải lên hoàn tất!', `File quay "${newEntry.fileName}" đã lưu an toàn vào BIG CUBEs /vn.`, 'success');
+                    }
+                    renderUserUploadedList();
+                }
+            }, 350);
+        }
+
+        function downloadQueuedVideo(id) {
+            const item = uploadedVideoQueue.find(v => v.id === id);
+            if (!item) return;
+
+            if (item.blobUrl) {
+                const a = document.createElement('a');
+                a.href = item.blobUrl;
+                a.download = item.fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast('Đang tải file quay gốc về máy', `Đang tải xuống tệp video "${item.fileName}".`, 'success');
+            } else {
+                generateAndDownloadRecordVideo();
+            }
+        }
+
+        function renderUserUploadedList() {
+            const container = document.getElementById('user-uploaded-list');
+            const countBadge = document.getElementById('uploaded-count-badge');
+            countBadge.textContent = `${uploadedVideoQueue.length} tệp`;
+
+            container.innerHTML = uploadedVideoQueue.map(item => {
+                const isDone = item.status === 'completed';
+                return `
+                    <div class="p-3 rounded-xl bg-slate-900/90 border ${isDone ? 'border-emerald-500/30' : 'border-blue-400/30'} space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-white truncate">${item.fileName}</div>
+                                <div class="text-[11px] text-slate-400 truncate">${item.uploader} • <span class="text-cube-orange">${item.category}</span> • <strong class="text-cube-yellow font-mono">${item.timeResult}</strong></div>
+                            </div>
+                            <button onclick="downloadQueuedVideo('${item.id}')" title="Tải file này về máy" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-500/20 text-slate-200 hover:text-emerald-300 text-[11px] font-bold flex items-center gap-1 transition cursor-pointer">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                Tải về
+                            </button>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[10px] font-mono">
+                                <span class="text-slate-400">${item.sizeText}</span>
+                                <span class="${isDone ? 'text-emerald-400 font-bold' : 'text-blue-300'}">${isDone ? 'Đã đồng bộ (100%)' : `Đang tải lên... ${item.progress}%`}</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden">
+                                <div class="h-full rounded-full transition-all duration-300 ${isDone ? 'bg-emerald-500' : 'bg-gradient-to-r from-emerald-400 to-cube-blue progress-striped'}" style="width: ${item.progress}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        renderUserUploadedList();
+
+        // ==========================================
+        // 3. BỘ BẤM GIỜ RUBIK MINI (CHALLENGE 22.53s)
+        // ==========================================
+        let userTimerRunning = false;
+        let userTimerStart = 0;
+        let userTimerInterval = null;
+        let userBestRecord = null;
+
+        const scrambles2x2 = [
+            "R U' F2 R2 U' R F U2 R'",
+            "F R U2 R' U' F2 R U R'",
+            "U2 R' F R2 U' F' R U2 F",
+            "R2 F2 U R' U2 F R' U F'",
+            "F' U2 R U' R2 F2 U R' U"
+        ];
+
+        function generateNewScramble() {
+            const current = document.getElementById('scramble-text').textContent;
+            let next = scrambles2x2[Math.floor(Math.random() * scrambles2x2.length)];
+            if (next === current) next = scrambles2x2[(scrambles2x2.indexOf(current) + 1) % scrambles2x2.length];
+            document.getElementById('scramble-text').textContent = next;
+        }
+
+        function toggleUserTimer() {
+            const display = document.getElementById('user-timer-display');
+            const hint = document.getElementById('user-timer-hint');
+            const resultBox = document.getElementById('user-record-result');
+            const pad = document.getElementById('user-timer-pad');
+
+            if (!userTimerRunning) {
+                // Bắt đầu bấm giờ
+                userTimerRunning = true;
+                userTimerStart = performance.now();
+                resultBox.classList.add('hidden');
+                pad.classList.add('border-emerald-400', 'bg-emerald-950/20');
+                pad.classList.remove('border-slate-700');
+                display.classList.add('text-emerald-400');
+                hint.textContent = 'Đang tính giờ... Nhấn Space hoặc chạm lần nữa để DỪNG!';
+
+                userTimerInterval = setInterval(() => {
+                    const elapsed = (performance.now() - userTimerStart) / 1000;
+                    display.textContent = elapsed.toFixed(2).padStart(5, '0');
+                }, 20);
+            } else {
+                // Dừng bấm giờ
+                userTimerRunning = false;
+                clearInterval(userTimerInterval);
+                const finalTime = (performance.now() - userTimerStart) / 1000;
+                display.textContent = finalTime.toFixed(2).padStart(5, '0');
+                display.classList.remove('text-emerald-400');
+                pad.classList.remove('border-emerald-400', 'bg-emerald-950/20');
+                pad.classList.add('border-slate-700');
+                hint.innerHTML = 'Nhấn phím <kbd class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-600 font-mono">Space</kbd> hoặc chạm để thử lượt mới';
+
+                // So sánh với kỉ lục 22.53s của Đỗ Quyền Vinh
+                resultBox.classList.remove('hidden');
+                if (finalTime < 22.53) {
+                    resultBox.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">🎉 Tuyệt vời! Bạn nhanh hơn kỉ lục 22.53s của Đỗ Quyền Vinh!</span>`;
+                } else {
+                    const diff = (finalTime - 22.53).toFixed(2);
+                    resultBox.innerHTML = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30">Chậm hơn kỉ lục 22.53s khoảng +${diff}s. Thử lại nhé!</span>`;
+                }
+
+                // Cập nhật thành tích cá nhân tốt nhất
+                if (userBestRecord === null || finalTime < userBestRecord) {
+                    userBestRecord = finalTime;
+                    document.getElementById('user-best-time').textContent = `${finalTime.toFixed(2)}s`;
+                    document.getElementById('user-best-time').classList.replace('text-slate-400', 'text-cube-blue');
+                    document.getElementById('user-best-sub').textContent = 'Thành tích tốt nhất của bạn trong phiên này';
+                }
+
+                generateNewScramble();
+            }
+        }
+
+        function resetUserTimer() {
+            if (userTimerRunning) {
+                clearInterval(userTimerInterval);
+                userTimerRunning = false;
+            }
+            const display = document.getElementById('user-timer-display');
+            display.textContent = '00.00';
+            display.classList.remove('text-emerald-400');
+            document.getElementById('user-record-result').classList.add('hidden');
+        }
+
+        // Hỗ trợ phím Space để bấm giờ như máy Stackmat chuyên nghiệp
+        window.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+
+            // Phím tắt xoay Rubik thật trên web khi đang mở tab Chơi Rubik Thật
+            const cubePanel = document.getElementById('studio-panel-cube');
+            if (cubePanel && !cubePanel.classList.contains('hidden')) {
+                const keyUpper = e.key.toUpperCase();
+                if (['U', 'D', 'L', 'R', 'F', 'B'].includes(keyUpper)) {
+                    e.preventDefault();
+                    applyCubeMove(e.shiftKey ? `${keyUpper}'` : keyUpper);
+                    return;
+                }
+            }
+
+            if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+                e.preventDefault();
+                // Nếu đang mở tab Camera Live thì ưu tiên bấm giờ quay Camera Live
+                const camPanel = document.getElementById('studio-panel-camera');
+                if (camPanel && !camPanel.classList.contains('hidden')) {
+                    toggleCameraSolveTimer();
+                } else {
+                    toggleUserTimer();
+                }
+            }
+        });
+
+        // ==========================================
+        // 4. STUDIO GIẢI RUBIK THẬT (CAMERA LIVE + CHƠI RUBIK 2x2/3x3 THẬT)
+        // ==========================================
+        function switchRealStudioTab(tab) {
+            const camPanel = document.getElementById('studio-panel-camera');
+            const cubePanel = document.getElementById('studio-panel-cube');
+            const btnCam = document.getElementById('tab-btn-camera');
+            const btnCube = document.getElementById('tab-btn-cube');
+
+            if (tab === 'camera') {
+                camPanel.classList.remove('hidden');
+                cubePanel.classList.add('hidden');
+                btnCam.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cube-orange to-amber-500 text-slate-950 shadow-lg transition flex items-center gap-2 cursor-pointer';
+                btnCube.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-2 cursor-pointer';
+            } else {
+                camPanel.classList.add('hidden');
+                cubePanel.classList.remove('hidden');
+                btnCube.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cube-blue to-indigo-500 text-white shadow-lg transition flex items-center gap-2 cursor-pointer';
+                btnCam.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-2 cursor-pointer';
+            }
+        }
+
+        // --- 4A. CAMERA LIVE + COMPOSITE TIMER RECORDER ---
+        let webcamStream = null;
+        let camLoopAnimId = null;
+        let isCamSolving = false;
+        let camSolveStartTime = 0;
+        let camElapsedSec = 0;
+        let camMediaRecorder = null;
+        let camRecordedChunks = [];
+        let lastRecordedCamVideoUrl = null;
+        let lastRecordedCamExt = 'webm';
+
+        const camVideoEl = document.getElementById('real-webcam-video');
+        const camCanvasEl = document.getElementById('real-camera-canvas');
+        const camCtx = camCanvasEl.getContext('2d');
+
+        function startCameraCompositeLoop() {
+            if (camLoopAnimId) cancelAnimationFrame(camLoopAnimId);
+
+            function renderFrame() {
+                if (isCamSolving) {
+                    camElapsedSec = (performance.now() - camSolveStartTime) / 1000;
+                }
+
+                // Nền tối chuẩn bố cục video Đỗ Quyền Vinh
+                camCtx.fillStyle = '#06080F';
+                camCtx.fillRect(0, 0, camCanvasEl.width, camCanvasEl.height);
+
+                // Khung bên trái: Luồng Camera thật (hoặc khung hướng dẫn bật camera)
+                camCtx.save();
+                camCtx.beginPath();
+                camCtx.roundRect(36, 155, 760, 445, 24);
+                camCtx.clip();
+
+                if (webcamStream && camVideoEl.readyState >= 2) {
+                    camCtx.drawImage(camVideoEl, 36, 155, 760, 445);
+                } else {
+                    const grad = camCtx.createLinearGradient(36, 155, 796, 600);
+                    grad.addColorStop(0, '#0F172A');
+                    grad.addColorStop(1, '#1E293B');
+                    camCtx.fillStyle = grad;
+                    camCtx.fillRect(36, 155, 760, 445);
+
+                    camCtx.fillStyle = '#94A3B8';
+                    camCtx.font = '700 24px Inter, sans-serif';
+                    camCtx.textAlign = 'center';
+                    camCtx.fillText('KHUNG CAMERA QUAY TAY GIẢI RUBIK THẬT', 416, 360);
+                    camCtx.font = '500 17px Inter, sans-serif';
+                    camCtx.fillStyle = '#64748B';
+                    camCtx.fillText('Nhấn "Bật Camera Thật" để quay trực tiếp hoặc bấm giờ ngay', 416, 398);
+                    camCtx.textAlign = 'left';
+                }
+                camCtx.restore();
+
+                // Viền khung camera
+                camCtx.strokeStyle = isCamSolving ? '#10B981' : '#334155';
+                camCtx.lineWidth = 4;
+                camCtx.beginPath();
+                camCtx.roundRect(36, 155, 760, 445, 24);
+                camCtx.stroke();
+
+                // Header BIG CUBEs /vn góc trên trái
+                camCtx.fillStyle = '#FF6B00';
+                camCtx.font = '900 30px Inter, sans-serif';
+                camCtx.fillText('BIG CUBEs /vn', 40, 72);
+                camCtx.fillStyle = '#E2E8F0';
+                camCtx.font = '600 18px Inter, sans-serif';
+                camCtx.fillText('Giải Rubik Thật Trực Tiếp • Giải trí 100% Minh bạch', 40, 106);
+
+                // Đồng hồ bấm giờ nền đen góc trên bên phải (giống video gốc)
+                camCtx.fillStyle = '#000000';
+                camCtx.beginPath();
+                camCtx.roundRect(825, 36, 420, 165, 22);
+                camCtx.fill();
+                camCtx.strokeStyle = isCamSolving ? '#10B981' : '#334155';
+                camCtx.lineWidth = 3;
+                camCtx.stroke();
+
+                const mins = Math.floor(camElapsedSec / 60);
+                const secs = Math.floor(camElapsedSec % 60);
+                const huns = Math.floor((camElapsedSec * 100) % 100);
+                const formattedClock = `00:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(huns).padStart(2, '0')}`;
+
+                camCtx.fillStyle = isCamSolving ? '#34D399' : '#FFD500';
+                camCtx.font = '800 48px monospace';
+                camCtx.fillText(formattedClock, 852, 118);
+
+                camCtx.fillStyle = isCamSolving ? '#10B981' : '#94A3B8';
+                camCtx.font = '700 16px monospace';
+                camCtx.fillText(isCamSolving ? '● ĐANG GIẢI RUBIK THẬT...' : 'MỐC KỈ LỤC 2x2: 22.53s', 855, 162);
+
+                // Bảng tham chiếu kỷ lục bên phải
+                camCtx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                camCtx.beginPath();
+                camCtx.roundRect(825, 225, 420, 375, 22);
+                camCtx.fill();
+                camCtx.strokeStyle = 'rgba(255,255,255,0.1)';
+                camCtx.lineWidth = 2;
+                camCtx.stroke();
+
+                camCtx.fillStyle = '#F59E0B';
+                camCtx.font = '800 16px Inter, sans-serif';
+                camCtx.fillText('KỈ LỤC THAM CHIẾU BIG CUBE', 850, 268);
+
+                camCtx.fillStyle = '#FFFFFF';
+                camCtx.font = '800 22px Inter, sans-serif';
+                camCtx.fillText('Đỗ Quyền Vinh (2012)', 850, 310);
+
+                camCtx.fillStyle = '#38BDF8';
+                camCtx.font = '700 18px Inter, sans-serif';
+                camCtx.fillText('Rubik 2x2: 22.53s • Cúp bạc CSS', 850, 345);
+
+                camCtx.fillStyle = '#94A3B8';
+                camCtx.font = '500 15px Inter, sans-serif';
+                camCtx.fillText('• Nhấn Space để Bắt đầu / Dừng', 850, 405);
+                camCtx.fillText('• Tự động ghép Camera + Đồng hồ', 850, 438);
+                camCtx.fillText('• Xuất file video thật (.webm)', 850, 471);
+
+                // Lower-Third Banner xanh dương góc dưới trái (giống video gốc)
+                const cName = document.getElementById('cam-contestant-name').value || 'Thí sinh BIG CUBEs';
+                const cBadge = document.getElementById('cam-contestant-badge').value || 'BIG CUBEs /vn';
+
+                const lowerGrad = camCtx.createLinearGradient(36, 618, 796, 695);
+                lowerGrad.addColorStop(0, '#1D4ED8');
+                lowerGrad.addColorStop(1, '#312E81');
+                camCtx.fillStyle = lowerGrad;
+                camCtx.beginPath();
+                camCtx.roundRect(36, 618, 760, 76, 18);
+                camCtx.fill();
+
+                camCtx.fillStyle = '#BFDBFE';
+                camCtx.font = '600 15px Inter, sans-serif';
+                camCtx.fillText(`Thí sinh: ${cBadge}`, 60, 646);
+
+                camCtx.fillStyle = '#FFFFFF';
+                camCtx.font = '900 26px Inter, sans-serif';
+                camCtx.fillText(cName, 60, 678);
+
+                camCtx.fillStyle = '#FDE047';
+                camCtx.font = '800 22px monospace';
+                camCtx.fillText(`${camElapsedSec.toFixed(2)}s`, 650, 668);
+
+                camLoopAnimId = requestAnimationFrame(renderFrame);
+            }
+
+            renderFrame();
+        }
+
+        async function toggleRealWebcam() {
+            const btnText = document.getElementById('btn-enable-cam-text');
+            if (webcamStream) {
+                webcamStream.getTracks().forEach(track => track.stop());
+                webcamStream = null;
+                camVideoEl.srcObject = null;
+                btnText.textContent = 'Bật Camera Thật';
+                showToast('Đã tắt Camera', 'Luồng webcam đã được ngắt an toàn.', 'info');
+                return;
+            }
+
+            try {
+                webcamStream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' },
+                    audio: false
+                });
+                camVideoEl.srcObject = webcamStream;
+                await camVideoEl.play();
+                btnText.textContent = 'Tắt Camera';
+                showToast('Đã kết nối Camera Thật!', 'Hãy đưa khối Rubik vào khung hình và nhấn "Bắt đầu quay & Bấm giờ".', 'success');
+            } catch (err) {
+                showToast('Không thể truy cập Camera', 'Trình duyệt chưa cấp quyền webcam hoặc thiết bị không có camera. Bạn vẫn có thể bấm giờ & ghi hình bình thường!', 'warning');
+            }
+        }
+
+        function toggleCameraSolveTimer() {
+            const btn = document.getElementById('btn-cam-solve-toggle');
+            const btnText = document.getElementById('btn-cam-solve-text');
+            const recBadge = document.getElementById('cam-rec-indicator');
+
+            if (!isCamSolving) {
+                isCamSolving = true;
+                camElapsedSec = 0;
+                camSolveStartTime = performance.now();
+                btn.className = 'flex-1 min-w-[210px] px-5 py-3 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-red-500 to-rose-600 hover:brightness-110 text-white shadow-lg flex items-center justify-center gap-2 transition cursor-pointer';
+                btnText.textContent = 'Dừng giải & Lưu video (Space)';
+                recBadge.classList.remove('hidden');
+
+                // Bắt đầu ghi hình Canvas thành video thật
+                if (typeof MediaRecorder !== 'undefined') {
+                    camRecordedChunks = [];
+                    const stream = camCanvasEl.captureStream(30);
+                    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+                        ? 'video/webm;codecs=vp9'
+                        : (MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '');
+                    camMediaRecorder = mime
+                        ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 })
+                        : new MediaRecorder(stream);
+
+                    camMediaRecorder.ondataavailable = (e) => {
+                        if (e.data && e.data.size > 0) camRecordedChunks.push(e.data);
+                    };
+
+                    camMediaRecorder.onstop = () => {
+                        const finalMime = camMediaRecorder.mimeType || 'video/webm';
+                        lastRecordedCamExt = finalMime.includes('mp4') ? 'mp4' : 'webm';
+                        const blob = new Blob(camRecordedChunks, { type: finalMime });
+                        if (lastRecordedCamVideoUrl) URL.revokeObjectURL(lastRecordedCamVideoUrl);
+                        lastRecordedCamVideoUrl = URL.createObjectURL(blob);
+
+                        const box = document.getElementById('real-cam-recorded-box');
+                        const playback = document.getElementById('real-cam-playback');
+                        const finalTimeLabel = document.getElementById('real-cam-final-time');
+                        const dlBtn = document.getElementById('btn-download-real-cam-video');
+
+                        playback.src = lastRecordedCamVideoUrl;
+                        finalTimeLabel.textContent = `${camElapsedSec.toFixed(2)}s`;
+                        box.classList.remove('hidden');
+                        dlBtn.disabled = false;
+
+                        showToast('Đã ghi xong video giải Rubik thật!', `Thành tích ${camElapsedSec.toFixed(2)}s. Nhấn "Tải Video Giải Rubik Thật Về Máy" để lưu file.`, 'success');
+                    };
+
+                    camMediaRecorder.start(100);
+                }
+            } else {
+                isCamSolving = false;
+                btn.className = 'flex-1 min-w-[210px] px-5 py-3 rounded-xl font-black text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition cursor-pointer';
+                btnText.textContent = 'Bắt đầu quay & Bấm giờ (Space)';
+                recBadge.classList.add('hidden');
+
+                if (camMediaRecorder && camMediaRecorder.state !== 'inactive') {
+                    camMediaRecorder.stop();
+                }
+            }
+        }
+
+        function downloadLastRecordedRealVideo() {
+            if (!lastRecordedCamVideoUrl) {
+                showToast('Chưa có video quay', 'Hãy nhấn "Bắt đầu quay & Bấm giờ" rồi dừng lại để tạo file video giải thật.', 'warning');
+                return;
+            }
+            const cName = (document.getElementById('cam-contestant-name').value || 'ThiSinh').replace(/[^a-zA-Z0-9\u00C0-\u1EF9_-]/g, '_');
+            const a = document.createElement('a');
+            a.href = lastRecordedCamVideoUrl;
+            a.download = `BIG_CUBEs_vn_GiaiRubikThat_${cName}_${camElapsedSec.toFixed(2)}s.${lastRecordedCamExt}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Khởi chạy vòng vẽ khung hình Camera Live Studio ngay khi mở trang
+        startCameraCompositeLoop();
+
+        // --- 4B. CHƠI & GIẢI RUBIK 2x2 / 3x3 THẬT TRỰC TIẾP TRÊN WEB ---
+        let icubeSize = 2; // 2 hoặc 3
+        let icubeState = {}; // U, D, F, B, L, R -> mảng N*N mã màu
+        let icubeMovesHistory = [];
+        let icubeIsScrambled = false;
+        let icubeTimerRunning = false;
+        let icubeStartTime = 0;
+        let icubeTimerInterval = null;
+        let icubeFinalTime = 0;
+
+        const FACE_COLORS = {
+            U: { code: 'W', hex: '#F8FAFC', tw: 'bg-slate-100' },
+            D: { code: 'Y', hex: '#FFD500', tw: 'bg-cube-yellow' },
+            F: { code: 'G', hex: '#00C853', tw: 'bg-cube-green' },
+            B: { code: 'B', hex: '#0088FF', tw: 'bg-cube-blue' },
+            L: { code: 'O', hex: '#FF6B00', tw: 'bg-cube-orange' },
+            R: { code: 'R', hex: '#FF1744', tw: 'bg-cube-red' }
+        };
+
+        function initInteractiveCube(size = 2) {
+            icubeSize = size;
+            document.getElementById('btn-mode-2x2').className = size === 2
+                ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-cube-orange text-slate-950 cursor-pointer'
+                : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white cursor-pointer';
+            document.getElementById('btn-mode-3x3').className = size === 3
+                ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-cube-orange text-slate-950 cursor-pointer'
+                : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white cursor-pointer';
+            resetInteractiveCube();
+        }
+
+        function resetInteractiveCube() {
+            if (icubeTimerInterval) clearInterval(icubeTimerInterval);
+            icubeTimerRunning = false;
+            icubeIsScrambled = false;
+            icubeMovesHistory = [];
+            icubeFinalTime = 0;
+
+            const total = icubeSize * icubeSize;
+            icubeState = {
+                U: Array(total).fill('U'),
+                D: Array(total).fill('D'),
+                F: Array(total).fill('F'),
+                B: Array(total).fill('B'),
+                L: Array(total).fill('L'),
+                R: Array(total).fill('R')
+            };
+
+            document.getElementById('icube-timer').textContent = '00.00s';
+            document.getElementById('icube-status').textContent = 'Đã xếp chuẩn • Nhấn Xáo trộn để chơi';
+            document.getElementById('icube-moves-count').textContent = '0';
+            document.getElementById('icube-last-scramble').textContent = 'Sẵn sàng giải';
+            renderInteractiveCubeNet();
+        }
+
+        function rotateFaceMatrixCW(arr, n) {
+            const res = new Array(n * n);
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    res[c * n + (n - 1 - r)] = arr[r * n + c];
+                }
+            }
+            return res;
+        }
+
+        function applySingleTurnCW(face) {
+            const n = icubeSize;
+            icubeState[face] = rotateFaceMatrixCW(icubeState[face], n);
+
+            const getRow = (f, r) => Array.from({ length: n }, (_, c) => icubeState[f][r * n + c]);
+            const setRow = (f, r, vals) => vals.forEach((v, c) => { icubeState[f][r * n + c] = v; });
+            const getCol = (f, c) => Array.from({ length: n }, (_, r) => icubeState[f][r * n + c]);
+            const setCol = (f, c, vals) => vals.forEach((v, r) => { icubeState[f][r * n + c] = v; });
+
+            if (face === 'U') {
+                const temp = getRow('F', 0);
+                setRow('F', 0, getRow('R', 0));
+                setRow('R', 0, getRow('B', 0));
+                setRow('B', 0, getRow('L', 0));
+                setRow('L', 0, temp);
+            } else if (face === 'D') {
+                const last = n - 1;
+                const temp = getRow('F', last);
+                setRow('F', last, getRow('L', last));
+                setRow('L', last, getRow('B', last));
+                setRow('B', last, getRow('R', last));
+                setRow('R', last, temp);
+            } else if (face === 'R') {
+                const last = n - 1;
+                const temp = getCol('U', last);
+                setCol('U', last, getCol('F', last));
+                setCol('F', last, getCol('D', last));
+                setCol('D', last, getCol('B', 0).reverse());
+                setCol('B', 0, temp.reverse());
+            } else if (face === 'L') {
+                const last = n - 1;
+                const temp = getCol('U', 0);
+                setCol('U', 0, getCol('B', last).reverse());
+                setCol('B', last, getCol('D', 0).reverse());
+                setCol('D', 0, getCol('F', 0));
+                setCol('F', 0, temp);
+            } else if (face === 'F') {
+                const last = n - 1;
+                const temp = getRow('U', last);
+                setRow('U', last, getCol('L', last).reverse());
+                setCol('L', last, getRow('D', 0));
+                setRow('D', 0, getCol('R', 0).reverse());
+                setCol('R', 0, temp);
+            } else if (face === 'B') {
+                const last = n - 1;
+                const temp = getRow('U', 0);
+                setRow('U', 0, getCol('R', last));
+                setCol('R', last, getRow('D', last).reverse());
+                setRow('D', last, getCol('L', 0));
+                setCol('L', 0, temp.reverse());
+            }
+        }
+
+        function executeMoveRaw(move) {
+            const base = move[0];
+            const isPrime = move.includes("'");
+            const turns = isPrime ? 3 : 1;
+            for (let i = 0; i < turns; i++) {
+                applySingleTurnCW(base);
+            }
+        }
+
+        function checkCubeSolved() {
+            return ['U', 'D', 'F', 'B', 'L', 'R'].every(face => {
+                const first = icubeState[face][0];
+                return icubeState[face].every(cell => cell === first);
+            });
+        }
+
+        function scrambleInteractiveCube() {
+            resetInteractiveCube();
+            const faces = ['U', 'D', 'L', 'R', 'F', 'B'];
+            const suffix = ['', "'"];
+            const len = icubeSize === 2 ? 9 : 16;
+            const seq = [];
+            let prev = '';
+
+            for (let i = 0; i < len; i++) {
+                let f = faces[Math.floor(Math.random() * faces.length)];
+                while (f === prev) f = faces[Math.floor(Math.random() * faces.length)];
+                prev = f;
+                const m = f + suffix[Math.floor(Math.random() * 2)];
+                seq.push(m);
+                executeMoveRaw(m);
+            }
+
+            icubeIsScrambled = true;
+            document.getElementById('icube-status').textContent = 'ĐÃ XÁO TRỘN • Xoay mặt bất kỳ để tính giờ!';
+            document.getElementById('icube-last-scramble').textContent = `Scramble: ${seq.join(' ')}`;
+            renderInteractiveCubeNet();
+        }
+
+        function applyCubeMove(move) {
+            // Bắt đầu bấm giờ tự động ngay ở lần xoay đầu tiên sau khi xáo trộn
+            if (icubeIsScrambled && !icubeTimerRunning) {
+                icubeTimerRunning = true;
+                icubeStartTime = performance.now();
+                document.getElementById('icube-status').textContent = 'ĐANG GIẢI...';
+                icubeTimerInterval = setInterval(() => {
+                    const sec = (performance.now() - icubeStartTime) / 1000;
+                    document.getElementById('icube-timer').textContent = `${sec.toFixed(2)}s`;
+                }, 25);
+            }
+
+            executeMoveRaw(move);
+            icubeMovesHistory.push(move);
+            document.getElementById('icube-moves-count').textContent = icubeMovesHistory.length;
+            renderInteractiveCubeNet();
+
+            if (icubeTimerRunning && checkCubeSolved()) {
+                icubeTimerRunning = false;
+                icubeIsScrambled = false;
+                clearInterval(icubeTimerInterval);
+                icubeFinalTime = (performance.now() - icubeStartTime) / 1000;
+                document.getElementById('icube-timer').textContent = `${icubeFinalTime.toFixed(2)}s`;
+                document.getElementById('icube-status').textContent = `HOÀN THÀNH (${icubeMovesHistory.length} BƯỚC)!`;
+                showToast('Chúc mừng! Bạn đã giải xong khối Rubik!', `Thành tích: ${icubeFinalTime.toFixed(2)}s với ${icubeMovesHistory.length} bước xoay. Nhấn "Quay lại màn giải Rubik này & Tải về video" để lưu lại!`, 'success');
+            }
+        }
+
+        function renderInteractiveCubeNet() {
+            const net = document.getElementById('interactive-cube-net');
+            const n = icubeSize;
+            const cellSize = n === 2 ? 'w-9 h-9 sm:w-11 sm:h-11' : 'w-6 h-6 sm:w-8 sm:h-8';
+            const layout = [
+                null, 'U', null, null,
+                'L', 'F', 'R', 'B',
+                null, 'D', null, null
+            ];
+
+            net.innerHTML = layout.map(face => {
+                if (!face) return `<div></div>`;
+                const stickers = icubeState[face].map(colorKey => {
+                    const tw = FACE_COLORS[colorKey].tw;
+                    return `<div class="${cellSize} rounded-md ${tw} border border-black/40 shadow-inner transition-colors duration-150"></div>`;
+                }).join('');
+
+                return `
+                    <div class="p-1.5 rounded-xl bg-slate-900 border border-white/15 flex flex-col items-center gap-1">
+                        <div class="grid ${n === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-1">
+                            ${stickers}
+                        </div>
+                        <span class="text-[10px] font-mono font-bold text-slate-400">${face}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function exportInteractiveSolveVideo() {
+            if (typeof MediaRecorder === 'undefined') {
+                showToast('Trình duyệt không hỗ trợ', 'Vui lòng dùng Chrome hoặc Edge mới nhất để xuất video.', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('btn-export-interactive-video');
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Đang kết xuất video màn giải Rubik...</span>`;
+            lucide.createIcons();
+
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1280;
+                canvas.height = 720;
+                const ctx = canvas.getContext('2d');
+
+                const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+                const stream = canvas.captureStream(30);
+                const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3000000 });
+                const chunks = [];
+                recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+                const done = new Promise(resolve => {
+                    recorder.onstop = () => {
+                        const blob = new Blob(chunks, { type: mime });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `BIG_CUBEs_vn_GiaiRubik_${icubeSize}x${icubeSize}_${(icubeFinalTime || 22.53).toFixed(2)}s.webm`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(url), 8000);
+                        resolve();
+                    };
+                });
+
+                recorder.start(100);
+                const frames = 90;
+                const displaySec = icubeFinalTime > 0 ? icubeFinalTime : 22.53;
+
+                for (let f = 0; f <= frames; f++) {
+                    const ratio = f / frames;
+                    const curSec = +(ratio * displaySec).toFixed(2);
+
+                    ctx.fillStyle = '#07090E';
+                    ctx.fillRect(0, 0, 1280, 720);
+
+                    ctx.fillStyle = '#FF6B00';
+                    ctx.font = '900 28px Inter, sans-serif';
+                    ctx.fillText(`BIG CUBEs /vn • Màn Giải Rubik ${icubeSize}x${icubeSize} Thật`, 50, 68);
+
+                    ctx.fillStyle = '#000000';
+                    ctx.beginPath();
+                    ctx.roundRect(850, 38, 380, 110, 18);
+                    ctx.fill();
+                    ctx.fillStyle = '#FFD500';
+                    ctx.font = '800 50px monospace';
+                    ctx.fillText(`${curSec.toFixed(2)}s`, 890, 108);
+
+                    // Vẽ mặt trước F hiện tại của khối Rubik ở trung tâm
+                    const n = icubeSize;
+                    const boxSize = 280;
+                    const pad = 16;
+                    const tile = (boxSize - pad * (n + 1)) / n;
+                    const startX = 640 - boxSize / 2;
+                    const startY = 360 - boxSize / 2;
+
+                    ctx.fillStyle = '#0F172A';
+                    ctx.beginPath();
+                    ctx.roundRect(startX, startY, boxSize, boxSize, 24);
+                    ctx.fill();
+
+                    icubeState['F'].forEach((cKey, idx) => {
+                        const r = Math.floor(idx / n);
+                        const c = idx % n;
+                        ctx.fillStyle = FACE_COLORS[cKey].hex;
+                        ctx.beginPath();
+                        ctx.roundRect(startX + pad + c * (tile + pad), startY + pad + r * (tile + pad), tile, tile, 14);
+                        ctx.fill();
+                    });
+
+                    ctx.fillStyle = '#E2E8F0';
+                    ctx.font = '700 22px Inter, sans-serif';
+                    ctx.fillText(`Số bước xoay: ${icubeMovesHistory.length} • Thành tích: ${displaySec.toFixed(2)}s`, 50, 660);
+
+                    await new Promise(r => setTimeout(r, 33));
+                }
+
+                recorder.stop();
+                await done;
+                showToast('Đã tải video giải Rubik!', 'File video .webm màn giải Rubik của bạn đã được lưu về máy.', 'success');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="film" class="w-4 h-4 text-cube-yellow"></i><span>Quay lại màn giải Rubik này &amp; Tải về video (.webm)</span>`;
+                lucide.createIcons();
+            }
+        }
+
+        // Khởi tạo khối Rubik 2x2 thật mặc định
+        initInteractiveCube(2);
+    </script>
+</body>
+</html>
